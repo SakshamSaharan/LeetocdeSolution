@@ -1,24 +1,32 @@
 class Solution {
 public:
-    void dfs(int u,int n,vector<bool>& visited,vector<vector<int>>& isConnected){
-        visited[u] = true;
-        
-        for(int neighbour = 0;neighbour<n;neighbour++){
-            if(isConnected[u][neighbour] == 1 && !visited[neighbour]){
-                dfs(neighbour,n,visited,isConnected);
+    void dfs(int i,vector<bool>& visited,vector<vector<int>>& adj){
+        visited[i] = true;
+        vector<int>neighbour = adj[i];
+        for(int v : neighbour){
+            if(! visited[v]){
+                dfs(v,visited,adj);
             }
         }
     }
     int findCircleNum(vector<vector<int>>& isConnected) {
         int n = isConnected.size();
-        vector<bool>visited(n,false);
-        int compo = 0;
+        vector<vector<int>>adj(n);
         for(int i=0;i<n;i++){
-            if(! visited[i]){
-                compo++;
-                dfs(i,n,visited,isConnected);
+            for(int j=0;j<n;j++){
+                if(isConnected[i][j] == 1 && i != j){
+                    adj[i].push_back(j);
+                }
             }
         }
-        return compo;
+        int count = 0;
+        vector<bool>visited(n,false);
+        for(int i=0;i<n;i++){
+            if(! visited[i]){
+                count++;
+                dfs(i,visited,adj);
+            }
+        }
+        return count;
     }
 };
