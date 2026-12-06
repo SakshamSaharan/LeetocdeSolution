@@ -1,21 +1,11 @@
 class Solution {
 public:
-    bool dfs(int i,vector<bool>& visited,vector<bool>& parent,vector<vector<int>>& adj,stack<int>& s){
-        visited[i] = true;
-        parent[i] = true;
-
-        for(int v : adj[i]){
-            if(! visited[v]){
-                if(dfs(v,visited,parent,adj,s)) return true;
-            }
-            else{
-                if(parent[v]) return true;
+    void calIndegree(vector<int>& indegree,vector<vector<int>>& adj){
+        for(int u=0;u<adj.size();u++){
+            for(int v : adj[u]){
+                indegree[v]++;
             }
         }
-
-        parent[i] = false;
-        s.push(i);
-        return false;
     }
     vector<int> findOrder(int numCourses, vector<vector<int>>& prerequisites) {
         int n = numCourses;
@@ -26,21 +16,32 @@ public:
 
             adj[y].push_back(x);
         }
-        vector<bool>visited(n,false);
-        vector<bool>parent(n,false);
-        stack<int>s;
+
+        vector<int>indegree(n);
+        calIndegree(indegree,adj);
+
+        queue<int>q;
+        vector<int>ans;
         for(int i=0;i<n;i++){
-            if(! visited[i]){
-                if(dfs(i,visited,parent,adj,s)){
-                    return {};
+            if(indegree[i] == 0){
+                q.push(i);
+            }
+        }
+
+        while(! q.empty()){
+            int z = q.front();
+            q.pop();
+            ans.push_back(z);
+            for(int v : adj[z]){
+                indegree[v]--;
+
+                if(indegree[v] == 0){
+                    q.push(v);
                 }
             }
         }
-        vector<int>ans;
-        while(! s.empty()){
-            ans.push_back(s.top());
-            s.pop();
-        }
-        return ans;
+        if(ans.size() == n) return ans;
+        return {};
+
     }
 };
