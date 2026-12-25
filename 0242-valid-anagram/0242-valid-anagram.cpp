@@ -1,23 +1,15 @@
 class Solution {
 public:
     bool isAnagram(string s, string t) {
-             int arr[26]={0};
-     bool isanagram=true;
-    if(s.length() != t.length()){
-        isanagram=false;
-    }
-    else {
-        for(int i=0;i<s.length();i++){
-            arr[s[i]-'a']++;
+        if(s.size() != t.size()) return false;
+        vector<int>mp(26,0);
+        for(int i=0;i<s.size();i++){
+            mp[s[i]-'a']++;
         }
-        for(int i=0;i<t.length();i++){
-              arr[t[i]-'a']--;
-                   if(arr[t[i] - 'a'] < 0){
-                isanagram=false;
-                 break;
+        for(int j=0;j<t.size();j++){
+            mp[t[j]-'a']--;
+            if(mp[t[j]-'a'] < 0) return false;
         }
-    }
-}
-    return isanagram;
+        return true;
     }
 };
