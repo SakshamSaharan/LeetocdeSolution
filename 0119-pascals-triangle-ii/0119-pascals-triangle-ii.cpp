@@ -12,6 +12,6 @@ public:
             temp.push_back(1);
             ans.push_back(temp);
         }
-        return ans.back();
+        return ans[rowIndex];
     }
 };
