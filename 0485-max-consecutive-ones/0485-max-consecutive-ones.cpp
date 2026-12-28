@@ -4,12 +4,11 @@ public:
         int maxcnt = 0;
         int cnt = 0;
         for(int i=0;i<nums.size();i++){
-            if(nums[i] == 0){
-                cnt = 0;
-                continue;
+            if(nums[i] == 0) cnt = 0;
+            else{
+                cnt++;
+                maxcnt = max(maxcnt,cnt);
             }
-            cnt++;
-            maxcnt = max(maxcnt,cnt);
         }
         return maxcnt;
     }
