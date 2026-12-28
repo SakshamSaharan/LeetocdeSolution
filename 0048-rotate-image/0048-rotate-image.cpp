@@ -8,11 +8,14 @@ public:
             }
         }
         for(int i=0;i<n;i++){
-            int k = n-1;
             int j = 0;
-            while(k > j){
-                swap(matrix[i][j++],matrix[i][k--]);
+            int k = n-1;
+            while( k > j){
+                swap(matrix[i][j],matrix[i][k]);
+                j++;
+                k--;
             }
         }
+
     }
 };
