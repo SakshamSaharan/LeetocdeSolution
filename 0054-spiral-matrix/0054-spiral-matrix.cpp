@@ -3,32 +3,28 @@ public:
     vector<int> spiralOrder(vector<vector<int>>& matrix) {
         int m = matrix.size();
         int n = matrix[0].size();
-        int srow = 0,scol = 0;
-        int erow = m-1,ecol = n-1;
+        int sc = 0,ec = n-1;
+        int sr = 0,er = m-1;
         vector<int>ans;
-        while(srow <= erow && scol <= ecol){
-            // left to right
-            for(int i=scol;i<=ecol;i++){
-                ans.push_back(matrix[srow][i]);
+        while(ec >= sc && er >= sr){
+            for(int i=sc;i<=ec;i++){
+                ans.push_back(matrix[sr][i]);
             }
-            // top to bottom 
-            for(int i=srow+1;i<=erow;i++){
-                ans.push_back(matrix[i][ecol]);
+            for(int i=sr+1;i<=er;i++){
+                ans.push_back(matrix[i][ec]);
             }
-            // right to left
-            for(int i=ecol-1;i>=scol;i--){
-                if(srow == erow) break;
-                ans.push_back(matrix[erow][i]);
+            for(int i=ec-1;i>=sc;i--){
+                if(sr == er) break;
+                ans.push_back(matrix[er][i]);
             }
-            // bottom to top
-            for(int i=erow-1;i>srow;i--){
-                if(scol == ecol) break;
-                ans.push_back(matrix[i][scol]);
+            for(int i=er-1;i>sr;i--){
+                if(sc == ec) break;
+                ans.push_back(matrix[i][sc]);
             }
-            srow++;
-            scol++;
-            erow--;
-            ecol--;
+            sr += 1;
+            er -= 1;
+            sc += 1;
+            ec -= 1;
         }
         return ans;
     }
