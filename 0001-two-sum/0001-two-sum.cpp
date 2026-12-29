@@ -4,12 +4,11 @@ public:
         unordered_map<int,int>mp;
         for(int i=0;i<nums.size();i++){
             int complement = target - nums[i];
-            if(mp.find(complement) != mp.end()){
-                return {mp[complement],i};
-            } else{
-                mp[nums[i]] = i;
+            if(mp.count(nums[i])){
+                return {mp[nums[i]],i};
             }
+            mp[complement] = i;
         }
-        return {0,0};
+        return {-1,-1};
     }
 };
